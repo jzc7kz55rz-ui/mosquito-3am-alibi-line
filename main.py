@@ -12,6 +12,13 @@ ALIBI = (
 CEILING = 100
 
 
+def entry_text() -> str:
+    """Check the alibi is short enough to whisper and leave."""
+    confession = ALIBI.strip()
+    assert 1 <= len(confession) <= CEILING, "alibi runs too long"
+    return confession
+
+
 def buzz() -> None:
     """Leave the confession in the output file and vanish."""
     folder = "/output"
@@ -21,7 +28,7 @@ def buzz() -> None:
     except OSError:
         target = "entry.txt"
     with open(target, "w", encoding="utf-8") as handle:
-        handle.write(ALIBI)
+        handle.write(entry_text())
 
 
 if __name__ == "__main__":
